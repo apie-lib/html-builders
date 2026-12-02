@@ -290,7 +290,8 @@ class ComponentFactory
                     $formBuildContext->isMultipart(),
                     new Csrf($csrfToken),
                     new ComponentHashmap($subForms)
-                )
+                ),
+                $layoutEnum
             );
         }
         $form = $this->formComponentFactory->createFromClass($class, $formBuildContext);
@@ -351,7 +352,8 @@ class ComponentFactory
                     $formBuildContext->isMultipart(),
                     new Csrf($csrfToken),
                     new ComponentHashmap($subForms)
-                )
+                ),
+                $layoutEnum
             );
         }
         $form = $this->formComponentFactory->createFromClass($class, $formBuildContext);
