@@ -14,6 +14,7 @@ use Apie\Core\Entities\EntityInterface;
 use Apie\Core\Enums\RequestMethod;
 use Apie\Core\Lists\StringSet;
 use Apie\Core\Session\CsrfTokenProvider;
+use Apie\Core\Translator\ValueObjects\BrowserTitle;
 use Apie\Core\Utils\EntityUtils;
 use Apie\Core\ValueObjects\Utils;
 use Apie\HtmlBuilders\Columns\ColumnSelector;
@@ -86,7 +87,7 @@ class ComponentFactory
             $id
         );
         return $this->createWrapLayout(
-            $className->getShortName() . ' details of ' . $id,
+            BrowserTitle::createResourceDetail($boundedContextId, $className, (string) $id),
             $boundedContextId,
             $actionResponse->apieContext,
             new Detail(
@@ -125,7 +126,7 @@ class ComponentFactory
             $filterColumns
         );
         return $this->createWrapLayout(
-            $className->getShortName() . ' overview',
+            BrowserTitle::createResourceOverview($boundedContextId, $className),
             $boundedContextId,
             $actionResponse->apieContext,
             new Overview($listData, $columns, $actionList, $pagination)
@@ -155,7 +156,7 @@ class ComponentFactory
     }
 
     public function createWrapLayout(
-        string $pageTitle,
+        BrowserTitle $pageTitle,
         ?BoundedContextId $boundedContextId,
         ApieContext $context,
         ComponentInterface $contents,
@@ -179,7 +180,7 @@ class ComponentFactory
     }
 
     public function createFormForMethod(
-        string $pageTitle,
+        BrowserTitle $pageTitle,
         ReflectionMethod $method,
         ?BoundedContextId $boundedContextId,
         ApieContext $context,
@@ -219,12 +220,12 @@ class ComponentFactory
      * @param ReflectionClass<covariant EntityInterface> $class
      */
     public function createFormForResourceRemoval(
-        string $pageTitle,
         ReflectionClass $class,
         ?BoundedContextId $boundedContextId,
         ApieContext $context,
         LayoutEnum $layoutEnum = LayoutEnum::LAYOUT
     ): ComponentInterface {
+        $pageTitle = BrowserTitle::createResourceRemove($boundedContextId, $class);
         $filledIn = $context->hasContext(ContextConstants::RAW_CONTENTS)
             ? $context->getContext(ContextConstants::RAW_CONTENTS)
             : null;
@@ -254,12 +255,12 @@ class ComponentFactory
      * @param ReflectionClass<covariant EntityInterface> $class
      */
     public function createFormForResourceCreation(
-        string $pageTitle,
         ReflectionClass $class,
         ?BoundedContextId $boundedContextId,
         ApieContext $context,
         LayoutEnum $layoutEnum = LayoutEnum::LAYOUT
     ): ComponentInterface {
+        $pageTitle = BrowserTitle::createResourceCreate($boundedContextId, $class);
         $filledIn = $context->hasContext(ContextConstants::RAW_CONTENTS)
             ? $context->getContext(ContextConstants::RAW_CONTENTS)
             : null;
@@ -316,12 +317,12 @@ class ComponentFactory
      * @param ReflectionClass<covariant EntityInterface> $class
      */
     public function createFormForResourceModification(
-        string $pageTitle,
         ReflectionClass $class,
         ?BoundedContextId $boundedContextId,
         ApieContext $context,
         LayoutEnum $layoutEnum = LayoutEnum::LAYOUT
     ): ComponentInterface {
+        $pageTitle = BrowserTitle::createResourceModify($boundedContextId, $class);
         $filledIn = $context->hasContext(ContextConstants::RAW_CONTENTS)
             ? $context->getContext(ContextConstants::RAW_CONTENTS)
             : null;

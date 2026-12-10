@@ -4,6 +4,7 @@ namespace Apie\Tests\HtmlBuilders\Factories;
 use Apie\Common\ActionDefinitionProvider;
 use Apie\Core\BoundedContext\BoundedContextHashmap;
 use Apie\Core\Context\ApieContext;
+use Apie\Core\Translator\ValueObjects\BrowserTitle;
 use Apie\HtmlBuilders\Components\Dashboard\RawContents;
 use Apie\HtmlBuilders\Components\Layout;
 use Apie\HtmlBuilders\Configuration\ApplicationConfiguration;
@@ -28,7 +29,7 @@ class ComponentFactoryTest extends TestCase
         );
         $this->assertInstanceOf(
             Layout::class,
-            $testItem->createWrapLayout('Page title', null, new ApieContext([]), new RawContents(''))
+            $testItem->createWrapLayout(BrowserTitle::createDashboard(), null, new ApieContext([]), new RawContents(''))
         );
     }
 }

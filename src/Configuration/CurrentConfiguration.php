@@ -66,9 +66,14 @@ final class CurrentConfiguration
         return $this->getGlobalUrl($id . '/' . ltrim($path, '/'));
     }
 
+    public function getBrowserTitleFormat(): string
+    {
+        return (string) ($this->config['head']['title-format'] ?? 'Apie CMS - %s');
+    }
+
     public function getBrowserTitle(string $pageTitle): string
     {
-        return sprintf((string) ($this->config['head']['title-format'] ?? 'Apie CMS - %s'), $pageTitle);
+        return sprintf($this->getBrowserTitleFormat(), $pageTitle);
     }
 
     public function shouldDisplayBoundedContextSelect(): bool

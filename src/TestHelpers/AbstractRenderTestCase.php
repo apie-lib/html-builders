@@ -13,6 +13,7 @@ use Apie\Core\Lists\StringSet;
 use Apie\Core\Translator\ApieTranslator;
 use Apie\Core\Translator\ApieTranslatorInterface;
 use Apie\Core\Translator\Lists\TranslationStringSet;
+use Apie\Core\Translator\ValueObjects\BrowserTitle;
 use Apie\Core\Translator\ValueObjects\DummyTranslation;
 use Apie\Core\Translator\ValueObjects\MenuHeader;
 use Apie\Core\ValueObjects\DatabaseText;
@@ -99,7 +100,7 @@ abstract class AbstractRenderTestCase extends TestCase
     {
         $renderer = $this->getRenderer();
         $context = new ApieContext([
-            ApieTranslatorInterface::class => new ApieTranslator(),
+            ApieTranslatorInterface::class => ApieTranslator::create(),
         ]);
         $actual = $renderer->render($component, $context);
         $fixtureFile = $this->getFixturesPath() . DIRECTORY_SEPARATOR . $expectedFixtureFile;
@@ -129,7 +130,7 @@ abstract class AbstractRenderTestCase extends TestCase
         yield 'Simple layout' => [
             'expected-simple-layout.html',
             new Layout(
-                'Title',
+                BrowserTitle::createDashboard(),
                 $defaultConfiguration,
                 $rawContents,
                 new MenuItem($menuBuilder->getRoot())
@@ -139,7 +140,7 @@ abstract class AbstractRenderTestCase extends TestCase
         yield 'Simple layout, new menu' => [
             'expected-with-menu.html',
             new Layout(
-                'Title',
+                BrowserTitle::createDashboard(),
                 $defaultConfiguration,
                 $rawContents,
                 new MenuItem($menuBuilder->getRoot()),

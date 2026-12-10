@@ -6,6 +6,7 @@ use Apie\Common\Interfaces\DashboardContentFactoryInterface;
 use Apie\Core\BoundedContext\BoundedContextId;
 use Apie\Core\Context\ApieContext;
 use Apie\Core\ContextConstants;
+use Apie\Core\Translator\ValueObjects\BrowserTitle;
 use Apie\HtmlBuilders\Factories\ComponentFactory;
 use Apie\HtmlBuilders\Interfaces\ComponentRendererInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -40,7 +41,7 @@ class CmsErrorRenderer
         return new Response(
             $this->componentRenderer->render(
                 $this->componentFactory->createWrapLayout(
-                    'Error',
+                    BrowserTitle::createError($boundedContextId),
                     $boundedContextId,
                     new ApieContext(),
                     $this->componentFactory->createRawContents($contents)
